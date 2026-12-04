@@ -185,6 +185,10 @@ p, ul, ol, dl, dd, dt, blockquote {
   gap: 10px;
 }
 
+.call-short {
+  display: none;
+}
+
 .concierge-pill {
   display: inline-flex;
   align-items: center;
@@ -240,6 +244,14 @@ p, ul, ol, dl, dd, dt, blockquote {
   align-items: center;
 }
 
+.hero-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
 .eyebrow-pill {
   display: inline-block;
   font-size: 12px;
@@ -250,7 +262,24 @@ p, ul, ol, dl, dd, dt, blockquote {
   border: 1px solid rgba(188, 230, 238, 0.35);
   padding: 6px 14px;
   border-radius: 999px;
-  margin-bottom: 18px;
+}
+
+.hero-google-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease;
+}
+
+.hero-google-pill:hover {
+  transform: translateY(-1px);
 }
 
 .hero-copy h1 {
@@ -347,10 +376,31 @@ p, ul, ol, dl, dd, dt, blockquote {
   margin-top: 2px;
 }
 
-.form-submit-dual {
+.form-submit-stack {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 10px;
+  gap: 8px;
+}
+
+.btn-submit-lg {
+  min-height: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 10px 22px rgba(27, 143, 77, 0.25);
+}
+
+.btn-callback-secondary {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  cursor: pointer;
+}
+
+.btn-callback-secondary:hover {
+  text-decoration: underline;
 }
 
 .success-actions {
@@ -684,6 +734,23 @@ p, ul, ol, dl, dd, dt, blockquote {
   color: var(--accent-dark);
 }
 
+.fleet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.fleet-tags span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
 .fleet-desc {
   margin: 10px 0 18px;
   font-size: 14px;
@@ -715,6 +782,13 @@ p, ul, ol, dl, dd, dt, blockquote {
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
 }
 
 .service-card img {
@@ -1213,13 +1287,34 @@ p, ul, ol, dl, dd, dt, blockquote {
     padding-bottom: 64px;
   }
 
-  .concierge-pill,
-  .header-call {
+  .concierge-pill {
     display: none;
   }
 
+  .brand-logo {
+    height: 30px;
+  }
+
+  .call-full {
+    display: none;
+  }
+
+  .call-short {
+    display: inline;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn-sm {
+    padding: 6px 11px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+
   .hero {
-    padding-block: 34px 48px;
+    padding-block: 28px 42px;
   }
 
   .quote-card {

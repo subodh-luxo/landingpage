@@ -107,6 +107,8 @@
   // City synchronization across form, pills, and WhatsApp CTAs
   const citySelect = document.getElementById("city");
   const cityPills = document.querySelectorAll(".city-pill");
+  const formCityBadge = document.getElementById("formCityBadge");
+  const headerWhatsappBtn = document.getElementById("headerWhatsappBtn");
   const heroWhatsappBtn = document.getElementById("heroWhatsappBtn");
   const bottomWhatsappBtn = document.getElementById("bottomWhatsappBtn");
   const mobileWhatsappBtn = document.getElementById("mobileWhatsappBtn");
@@ -116,7 +118,7 @@
 
   function syncWhatsAppLinks(cityName) {
     const msg = `Hi Luxorides, I would like to request a quotation for a luxury car rental in ${cityName}.`;
-    [heroWhatsappBtn, bottomWhatsappBtn, mobileWhatsappBtn].forEach((btn) => {
+    [headerWhatsappBtn, heroWhatsappBtn, bottomWhatsappBtn, mobileWhatsappBtn].forEach((btn) => {
       if (btn) btn.setAttribute("href", buildWhatsAppUrl(msg));
     });
     fleetWaBtns.forEach((btn) => {
@@ -130,6 +132,9 @@
     if (!cityName) return;
     activeCity = cityName;
     if (citySelect) citySelect.value = cityName;
+    if (formCityBadge) {
+      formCityBadge.textContent = cityName === "Delhi" ? "Delhi NCR" : cityName;
+    }
     cityPills.forEach((pill) => {
       pill.classList.toggle("active", pill.getAttribute("data-city") === cityName);
     });
@@ -264,13 +269,30 @@
     });
   });
 
-  document.querySelectorAll(".select-occasion").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const occ = btn.getAttribute("data-occasion");
+  document.querySelectorAll(".service-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const trigger = card.querySelector(".select-occasion");
+      const occ = trigger?.getAttribute("data-occasion");
       if (occasionSelect && occ) occasionSelect.value = occ;
       focusQuoteForm();
     });
   });
+
+  // Track 50% scroll depth for ad engagement signal
+  let scroll50Tracked = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scroll50Tracked) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0 && window.scrollY / docHeight >= 0.5) {
+        scroll50Tracked = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "luxo_scroll_50", city: activeCity });
+      }
+    },
+    { passive: true }
+  );
 
   // Optional extra fields toggle (reduces mobile form friction)
   const toggleExtraBtn = document.getElementById("toggleExtraFields");
