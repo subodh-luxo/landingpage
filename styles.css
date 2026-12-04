@@ -22,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -31,6 +32,7 @@ body {
   background: var(--white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img {
@@ -239,9 +241,19 @@ p, ul, ol, dl, dd, dt, blockquote {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 3vw, 44px);
   align-items: center;
+}
+
+.hero-grid > *,
+.trust-grid > *,
+.benefits-grid > *,
+.destinations-grid > *,
+.fleet-grid > *,
+.services-grid > *,
+.reviews-grid > * {
+  min-width: 0;
 }
 
 .hero-badges-row {
@@ -1255,13 +1267,34 @@ p, ul, ol, dl, dd, dt, blockquote {
   display: none;
 }
 
-/* Responsive */
-@media (max-width: 980px) {
+/* Responsive across Large Desktop, Laptop, Tablet, Mobile & Small Phones */
+@media (min-width: 1500px) {
+  .container {
+    width: min(1260px, calc(100% - 80px));
+  }
+
+  .hero {
+    min-height: 640px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .concierge-pill {
+    display: none;
+  }
+
   .hero-grid,
   .trust-grid,
   .benefits-grid,
   .destinations-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .quote-card {
+    max-width: 620px;
+    width: 100%;
+    margin-inline: auto;
   }
 
   .media-strip {
@@ -1273,8 +1306,16 @@ p, ul, ol, dl, dd, dt, blockquote {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .review-card:last-child {
+    grid-column: 1 / -1;
+  }
+
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .benefits-media img {
+    max-height: 440px;
   }
 
   .footer-contact {
@@ -1284,15 +1325,20 @@ p, ul, ol, dl, dd, dt, blockquote {
 
 @media (max-width: 680px) {
   body {
-    padding-bottom: 64px;
+    padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
   }
 
-  .concierge-pill {
-    display: none;
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .header-inner {
+    min-height: 62px;
+    gap: 10px;
   }
 
   .brand-logo {
-    height: 30px;
+    height: clamp(24px, 6.8vw, 30px);
   }
 
   .call-full {
@@ -1305,24 +1351,106 @@ p, ul, ol, dl, dd, dt, blockquote {
 
   .header-actions {
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .header-actions .btn-sm {
     padding: 6px 11px;
     font-size: 12px;
     min-height: 34px;
+    white-space: nowrap;
   }
 
   .hero {
-    padding-block: 28px 42px;
+    min-height: auto;
+    padding-block: 26px 38px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(0, 22, 29, 0.88) 0%, rgba(0, 22, 29, 0.78) 55%, rgba(0, 22, 29, 0.92) 100%);
+  }
+
+  .hero-badges-row {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow-pill,
+  .hero-google-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(28px, 7.6vw, 36px);
+  }
+
+  .hero-highlights {
+    margin: 18px 0 22px;
+    gap: 8px;
+  }
+
+  .hero-highlights li {
+    font-size: 13px;
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-cta-row .btn {
+    padding-inline: 12px;
+    font-size: 13px;
+    min-height: 44px;
   }
 
   .quote-card {
-    padding: 20px;
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .quote-card-head h2 {
+    font-size: 21px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input tap */
+  .field input,
+  .field select {
+    font-size: 16px;
+    height: 44px;
+  }
+
+  .section {
+    padding-block: 44px;
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+  }
+
+  .filter-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 22px;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 12.5px;
   }
 
   .two-col,
-  .form-submit-dual,
   .stats-row,
   .fleet-grid,
   .services-grid,
@@ -1331,8 +1459,37 @@ p, ul, ol, dl, dd, dt, blockquote {
     grid-template-columns: 1fr;
   }
 
+  .review-card:last-child {
+    grid-column: auto;
+  }
+
   .stats-row {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .google-rating-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .google-verify-btn {
+    width: 100%;
+  }
+
+  .cta-banner {
+    padding-block: 40px;
+  }
+
+  .cta-banner-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta-banner-actions .btn {
+    padding-inline: 12px;
+    font-size: 13px;
   }
 
   .mobile-sticky-bar {
@@ -1342,10 +1499,11 @@ p, ul, ol, dl, dd, dt, blockquote {
     bottom: 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: 1fr 1fr 1.15fr;
+    grid-template-columns: 1fr 1fr 1.1fr;
     background: var(--white);
     border-top: 1px solid var(--border);
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.14);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .sticky-btn {
@@ -1356,6 +1514,7 @@ p, ul, ol, dl, dd, dt, blockquote {
     gap: 6px;
     font-size: 13px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .sticky-call {
@@ -1371,5 +1530,17 @@ p, ul, ol, dl, dd, dt, blockquote {
   .sticky-quote {
     background: #eaf5f7;
     color: var(--ink);
+  }
+}
+
+@media (max-width: 400px) {
+  .header-call svg {
+    display: none;
+  }
+
+  .hero-cta-row,
+  .fleet-actions,
+  .cta-banner-actions {
+    grid-template-columns: 1fr;
   }
 }
