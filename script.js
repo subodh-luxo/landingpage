@@ -33,6 +33,18 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  // Clone media coverage logos once for seamless infinite sliding marquee
+  const mediaTrack = document.getElementById("mediaTrack");
+  if (mediaTrack) {
+    const items = Array.from(mediaTrack.children);
+    items.forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("tabindex", "-1");
+      mediaTrack.appendChild(clone);
+    });
+  }
+
   // Prevent past dates in travelDate picker
   const dateInput = document.getElementById("travelDate");
   if (dateInput) {
